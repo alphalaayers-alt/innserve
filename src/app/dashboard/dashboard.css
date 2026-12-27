@@ -1,0 +1,146 @@
+.pos {
+  --sidebar-width: 248px;
+  --dark: #060806;
+  --green: #287a37;
+  --bright: #aafb1a;
+  --soft: #f4f6f0;
+  --rule: #e0e7db;
+  --muted: #687567;
+  min-height: 100dvh;
+  background: var(--soft);
+  color: #11180f;
+  font: 500 13px/1.45 var(--font-manrope);
+}
+.pos :is(button,select) { cursor:pointer }
+.pos button:hover { filter: brightness(.92) }
+.pos svg { width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none }
+.pos :is(h1,h2,strong) { font:800 30px/1.24 var(--font-jakarta) }
+.pos h2 { font-size:18px; font-weight:750; margin-bottom:5px }
+.pos p, .pos .crumb { color:var(--muted) }
+.pos aside {
+  position:fixed; inset:0 auto 0 0; width:var(--sidebar-width); padding:25px 10px 12px;
+  display:flex; flex-direction:column; overflow-y:auto; scrollbar-width:none; z-index:12;
+  background:var(--dark); color:#b6c1ae;
+}
+.pos aside::-webkit-scrollbar { display:none }
+.pos aside > * { flex-shrink:0 }
+.pos aside > a { margin:0 8px 19px }
+.pos aside button, .pos header, .pos header button, .pos .lookup { display:flex; align-items:center; gap:11px }
+.pos aside button { font-weight:600; text-align:left }
+.pos .profile-info { min-width:0; flex:1; overflow-wrap:anywhere }
+.pos aside b { display:block; color:white; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.pos aside small { display:block; font-size:11px }
+.pos .identity .role { color:var(--bright); margin-top:2px }
+.pos .avatar { display:grid; place-items:center; width:35px; height:35px; font-size:12px; font-weight:800 }
+.pos .avatar { background:#ebfdd3; color:var(--green); border-radius:50% }
+.pos nav h3 { font-size:10px; font-weight:750; text-transform:uppercase; margin:18px 10px 10px }
+.pos nav button { width:100%; padding:0 13px; height:36px; margin-bottom:3px; border-radius:8px }
+.pos nav button:hover { background:#192316 }
+.pos nav button[aria-current] { background:var(--bright); color:var(--dark); font-weight:750 }
+.pos .identity { border-top:1px solid #192316; margin:auto 6px 0; padding:17px 4px }
+.pos .workspace { margin-left:var(--sidebar-width) }
+@media (max-height: 880px) {
+  .pos aside { padding-block:12px 6px }
+  .pos aside > a { margin-bottom:10px }
+  .pos nav h3 { margin-block:9px 4px }
+  .pos nav button { height:clamp(28px, calc(7.5dvh - 22px), 36px); margin-bottom:2px }
+  .pos .identity { padding-block:8px }
+}
+@media (max-height: 660px) {
+  .pos aside { padding-block:6px 2px }
+  .pos aside > a img { width:145px }
+  .pos nav h3 { margin-block:4px 2px }
+  .pos nav button { height:26px; margin-bottom:1px }
+}
+.pos header { position:sticky; top:0; z-index:8; height:68px; background:white; border-bottom:1px solid var(--rule); padding:0 28px; gap:21px }
+.pos .crumb { display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px }
+.pos .crumb a { padding-block:4px }
+.pos .crumb a:hover,.pos .recent a:hover { color:var(--green); text-decoration:underline; text-underline-offset:3px }
+.pos .crumb :is(a:not(:first-child),[aria-current]) { color:var(--dark); font-weight:800 }
+.pos .crumb a:not(:first-child):hover { color:var(--green) }
+.pos .lookup { background:var(--soft); border-radius:8px; padding:0 12px; height:40px; width:246px; margin-left:auto; color:var(--muted); position:relative }
+.pos .lookup input { width:100%; min-width:0; color:var(--dark) }
+.pos .results { position:absolute; top:44px; right:0; z-index:5; background:white; width:100%; min-width:210px; border:1px solid var(--rule); box-shadow:0 12px 24px #11180f15; max-height:50vh; overflow:auto; border-radius:10px; padding:6px }
+.pos .results button { padding:10px; width:100%; color:var(--dark) }
+.pos .results button:hover { background:var(--soft) }
+.pos .bell { position:relative }
+.pos .bell::after { content:""; position:absolute; right:0; top:-2px; border-radius:50%; width:7px; height:7px; background:#bd4242 }
+.pos .toggle { display:none }
+.pos main { padding:25px 28px 28px; max-width:1740px; margin:auto }
+.pos .dash-title, .pos .dialog-title, .pos .primary, .pos .op { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.pos .dash-title { margin-bottom:22px }
+.pos .dash-title p { font-size:14px; margin-top:6px }
+.pos .primary { background:var(--bright); color:var(--dark); border-radius:10px; min-height:44px; padding:0 15px; min-width:182px; font-size:14px; font-weight:750 }
+.pos .stats, .pos .dash-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px }
+.pos .panel { border:1px solid var(--rule); border-radius:14px; background:white; padding:15px 17px; min-width:0 }
+.pos .stats article { padding:13px 16px; min-height:114px }
+.pos .stats strong { display:block; font-size:29px; margin:6px 0 5px }
+.pos .stats b { color:var(--green); font-size:12px }
+.pos .stats article:first-child { background:var(--dark); color:white; border-color:var(--dark) }
+.pos .stats article:first-child p { color:#b6c1ae }
+.pos .stats article:first-child b { color:var(--bright) }
+.pos .dash-grid { grid-template-columns:minmax(0,730fr) minmax(320px,416fr); margin-top:17px }
+.pos .revenue select { float:right; color:var(--muted); font-size:12px; max-width:40% }
+.pos .plot { height:195px; margin:18px 0 20px 42px; position:relative; display:flex; justify-content:space-around; align-items:end; font-size:11px; color:var(--muted) }
+.pos .axis { position:absolute; width:100%; border-top:1px solid var(--rule) }
+.pos .axis span { position:absolute; left:-42px; top:-8px }
+.pos .bar { width:7.5%; max-width:58px; background:var(--green); border-radius:6px; position:relative }
+.pos .bar:last-child { background:var(--bright) }
+.pos .bar span { position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:3px }
+.pos .bar:is(:hover,:focus)::after { content:attr(data-value); position:absolute; left:50%; transform:translateX(-50%); bottom:100%; color:white; background:var(--dark); padding:5px; border-radius:5px }
+.pos .op { min-height:52px; border-bottom:1px solid var(--rule) }
+.pos .op:last-child { border:0 }
+.pos .op p { font-size:12px }
+.pos .pill { display:inline-block; min-width:100px; padding:5px 12px; text-align:center; border-radius:18px; font-size:12px; font-weight:700 }
+.pos .Preparing { background:#fff0d6; color:#915507 }
+.pos .Ready { background:#e8f3ff; color:#2465a4 }
+.pos .Paid { background:#ebfdd3; color:var(--green) }
+.pos .alert { background:#fce9e7; color:#bd4242 }
+.pos .recent { padding:14px 11px 9px }
+.pos .recent h2 { margin-left:6px }
+.pos .order-scroll { overflow:auto; margin-top:12px }
+.pos table { width:100%; text-align:left; white-space:nowrap; font-size:13px }
+.pos th { height:37px; background:var(--soft); color:var(--muted); font-size:12px }
+.pos :is(th,td) { padding:0 12px }
+.pos td { height:52px; font-weight:600; border-bottom:1px solid var(--rule) }
+.pos tr:last-child td { border:0 }
+.pos .mix { background:var(--bright); border-radius:8px; height:16px; margin:16px 0 6px }
+.pos .payments strong { display:block; font:700 12px var(--font-manrope); color:#bd4242; margin-top:18px }
+.pos dialog { margin:auto; padding:24px; border-radius:18px; width:min(580px,92vw); max-height:85dvh; color:#11180f }
+.pos dialog::backdrop, .pos .shade { background:#06080688 }
+.pos .dialog-title button { font-size:24px }
+.pos dialog .primary, .pos dialog .panel { margin-top:20px }
+.pos dialog label { display:block; margin-top:16px; font-weight:700 }
+.pos dialog label :is(input,select) { display:block; width:100%; padding:10px; border:1px solid #cad3c5; border-radius:8px; margin-top:4px }
+@media(max-width:1150px) {
+  .pos aside:not(.shown) { display:none }
+  .pos .shade { position:fixed; inset:0; z-index:10 }
+  .pos .toggle { display:flex }
+  .pos .workspace { margin:0 }
+}
+@media(max-width:920px) {
+  .pos .stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .pos .dash-grid { grid-template-columns:minmax(0,1fr) }
+  .pos header { flex-wrap:wrap; height:auto; padding-block:10px; row-gap:6px }
+  .pos .crumb { order:1; flex-basis:100%; font-size:12px }
+}
+@media(max-width:600px) {
+  .pos main { padding:18px 12px }
+  .pos header { padding:10px 12px; gap:6px 12px }
+  .pos .lookup { min-width:0; padding:0 8px; gap:4px; margin:0 auto 0 0 }
+  .pos .results { right:auto; left:-30px }
+  .pos .manager span:last-of-type { display:none }
+  .pos .manager { gap:2px }
+  .pos h1 { font-size:24px }
+  .pos h2 { font-size:16px }
+  .pos .dash-title p, .pos .stats p, .pos .stats b { font-size:11px }
+  .pos .primary { min-width:0; padding:0 10px; flex:none; font-size:12px; gap:5px }
+  .pos .stats { gap:8px }
+  .pos .stats article { padding:12px 9px; min-height:0 }
+  .pos .stats strong { font-size:22px }
+  .pos .panel { padding:12px }
+  .pos .pill { min-width:74px; padding-inline:8px }
+  .pos :is(td,th) { padding:0 5px; font-size:11px }
+  .pos .plot { margin-left:33px }
+  .pos .axis span { left:-33px }
+}

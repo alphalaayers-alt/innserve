@@ -1,0 +1,76 @@
+.inv-page .order-filters { gap:11px }
+.inv-page .order-filters button { width:138px }
+.inv-split { display:grid; grid-template-columns:minmax(0,2fr) minmax(310px,1fr); gap:16px; min-height:clamp(590px,calc(100dvh - 260px),740px) }
+.supplier-layout { grid-template-columns:minmax(0,2.22fr) minmax(320px,1fr) }
+.pos .inv-grid { display:flex; flex-direction:column; padding:13px 11px 10px }
+.inv-grid .order-scroll { margin:10px 0 }
+.inv-grid footer,.inv-grid>p { color:var(--muted); font-size:12px; padding:4px 6px; margin-top:auto }
+.inv-grid th:first-child { border-radius:7px 0 0 7px }
+.inv-grid th:last-child { border-radius:0 7px 7px 0 }
+.pos .inv-grid td { height:52px; color:#50604f; border-bottom:1px solid var(--rule) }
+.pos .inv-grid td:first-child { color:var(--dark); font-weight:750 }
+.pos .inv-page .pill { text-align:left; min-width:116px }
+.inv-page .pill::before { content:""; display:inline-block; background:currentColor; width:8px; height:8px; border-radius:50%; margin-right:8px }
+.inv-page .neutral { background:var(--soft); color:#516052 }
+.inv-page .order-more { padding:6px; border-radius:8px }
+.inv-page .order-more:hover,.supplier-layout tr:hover { background:var(--soft); cursor:pointer }
+.inv-page .order-more svg { fill:currentColor; stroke:none; transform:rotate(90deg) }
+.pos .inv-side { display:flex; flex-direction:column; gap:14px; padding:20px 17px 36px }
+.inv-page section p,.inv-side p { font-size:12px }
+.inv-page :is(.inv-side,.recipe-fields) label { display:grid; gap:6px; min-width:0; color:#465748; font-weight:600; font-size:12px }
+.inv-page :is(.inv-side,.recipe-fields) :is(input,select),.inv-outline {
+  width:100%; min-width:0; min-height:43px; border:1px solid var(--rule); border-radius:9px; padding:9px 12px;
+  background:white; font-size:14px; font-weight:600; color:var(--dark);
+}
+.inv-page :is(input,select):focus-visible { outline:2px solid var(--green) }
+.inv-outline,.inv-recent,.recipe-buttons,.economics dl div { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.inv-outline:hover { background:var(--soft) }
+.inv-side :is(.primary,.inv-outline) { margin-top:auto }
+.inv-side .pill { align-self:flex-start; margin-bottom:6px }
+.inv-recent { padding:10px 0; border-bottom:1px solid var(--rule) }
+.inv-page .inv-dark { background:var(--dark); color:white; padding:18px; border-radius:14px; min-width:0 }
+.inv-dark small { color:var(--bright); font-weight:700 }
+.pos .inv-dark p,.economics dt { color:#c3cfc0; font-size:14px }
+.reorder { margin:18px 0 16px; min-height:170px; display:flow-root }
+.pos .reorder h2 { margin:8px 0 13px; font-size:24px }
+.reorder p { white-space:pre-wrap }
+.reorder button { float:right; min-width:220px; margin-top:-6px }
+.inv-page svg { stroke-width:2.5 }
+.inv-page .recipe-layout { grid-template-columns:minmax(0,1.89fr) minmax(310px,1fr); min-height:0; margin-top:18px }
+.pos .recipe-editor { padding:17px }
+.recipe-picker { font-size:18px; font-weight:800; max-width:100%; margin-bottom:4px }
+.recipe-fields { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:10px 0 16px }
+.recipe-editor table { table-layout:fixed; min-width:465px }
+.recipe-editor th:first-child { width:38% }
+.recipe-editor th:last-child { width:27% }
+.pos .recipe-editor td { height:44px }
+.recipe-editor td input { width:100%; padding:5px 0; appearance:textfield }
+.recipe-editor td:last-child input { width:calc(100% - 34px) }
+.recipe-editor td button { width:20px; color:var(--muted); font-size:17px }
+.recipe-editor td button:hover { color:#b72b33 }
+.recipe-buttons { margin-top:23px; flex-wrap:wrap }
+.recipe-buttons button { width:30%; min-width:190px }
+.recipe-buttons span { font-size:17px; font-weight:800 }
+.economics strong { display:block; margin:25px 0 5px; font-size:34px }
+.economics dl { margin:24px 0; padding-top:22px; border-top:1px solid #ffffff20; display:grid; gap:20px }
+.economics dd { width:30%; font-weight:750 }
+.economics progress { width:100%; height:12px; accent-color:var(--bright); margin:20px 0 34px }
+@media(max-width:1020px) {
+  .inv-split,.inv-page .recipe-layout { grid-template-columns:minmax(0,1fr); min-height:0 }
+  .inv-page .order-filters button { width:auto }
+}
+@media(max-width:600px) {
+  .inv-page .dash-title>div { flex:1 }
+  .inv-page .order-filters { grid-template-columns:repeat(2,1fr); gap:6px }
+  .inv-page .order-filters button { width:100% }
+  .inv-page .register-title button { padding:4px }
+  .reorder button { margin-top:16px }
+  .pos .recipe-buttons button { width:100% }
+  .recipe-fields { grid-template-columns:1fr }
+  .pos .inv-page .stats strong { font-size:22px }
+}
+.pos .economics progress { appearance:none; border:0; background:#24332b; border-radius:20px; overflow:hidden }
+.economics progress::-webkit-progress-bar { background:#24332b }
+.economics progress::-webkit-progress-value { background:var(--bright); border-radius:20px }
+.economics progress::-moz-progress-bar { background:var(--bright); border-radius:20px }
+

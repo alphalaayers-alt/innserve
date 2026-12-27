@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DemoRequestModal } from "./DemoRequestModal";
 import { Logo } from "./Logo";
 
@@ -9,12 +9,16 @@ const links = [
   { href: "/#product", label: "Product" },
   { href: "/#features", label: "Features" },
   { href: "/#pricing", label: "Pricing" },
-  { href: "/#faq", label: "FAQ" },
 ];
 
 export function Header() {
   const [menu, setMenu] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
+  const [lightMode, setLightMode] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = lightMode ? "light" : "dark";
+  }, [lightMode]);
 
   return (
     <>
@@ -22,7 +26,7 @@ export function Header() {
         <div className="flex h-[68px] w-full items-center justify-between px-5 sm:px-8 lg:px-12">
           <Logo />
 
-          <nav className="hidden items-center gap-8 md:flex">
+          <nav className="ml-auto hidden items-center gap-8 md:flex">
             {links.map((link) => (
               <Link
                 key={link.href}
@@ -34,43 +38,59 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-4 md:flex">
-            <Link
-              href="/login"
-              aria-label="Log in"
-              className="inline-flex items-center justify-center rounded-md text-[14px] text-white/70 transition hover:text-white"
+          <div className="ml-8 hidden items-center gap-4 md:flex">
+            <button
+              type="button"
+              className="grid h-9 w-9 place-items-center rounded-md text-white/70 transition hover:bg-white/10 hover:text-white"
+              aria-label={
+                lightMode ? "Switch to dark mode" : "Switch to light mode"
+              }
+              onClick={() => setLightMode((mode) => !mode)}
             >
-              <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden>
-                <path
-                  d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M22 21v-2a3.5 3.5 0 0 0-2.5-3.35"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M16.5 3.2a4 4 0 0 1 0 7.6"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </Link>
-            <button type="button" onClick={() => setDemoOpen(true)} className="btn-primary h-10 px-4">
-              Demo request
+              {lightMode ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="h-5 w-5"
+                  aria-hidden
+                >
+                  <path
+                    d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.7 6.7 0 0 0 21 12.8Z"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              ) : (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="h-5 w-5"
+                  aria-hidden
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="4"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                  />
+                  <path
+                    d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => setDemoOpen(true)}
+              className="btn-primary h-10 rounded-[30px] px-4"
+            >
+              Start Free Trial
             </button>
           </div>
 
@@ -101,50 +121,25 @@ export function Header() {
               </Link>
             ))}
             <div className="mt-4 flex gap-3">
-              <Link
-                href="/login"
-                aria-label="Log in"
-                className="btn-ghost flex-1 flex items-center justify-center"
-                onClick={() => setMenu(false)}
-              >
-                <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden>
-                  <path
-                    d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M22 21v-2a3.5 3.5 0 0 0-2.5-3.35"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M16.5 3.2a4 4 0 0 1 0 7.6"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </Link>
               <button
                 type="button"
-                className="btn-primary flex-1"
+                className="btn-ghost flex-1"
+                aria-label={
+                  lightMode ? "Switch to dark mode" : "Switch to light mode"
+                }
+                onClick={() => setLightMode((mode) => !mode)}
+              >
+                {lightMode ? "Dark mode" : "Light mode"}
+              </button>
+              <button
+                type="button"
+                className="btn-primary flex-1 rounded-[30px]"
                 onClick={() => {
                   setMenu(false);
                   setDemoOpen(true);
                 }}
               >
-                Demo request
+                Start Free Trial
               </button>
             </div>
           </div>

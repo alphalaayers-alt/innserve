@@ -1,0 +1,66 @@
+.kitchen-view .order-filters { gap:12px; margin:18px 0 28px }
+.kitchen-view .order-filters button { width:148px }
+.kitchen-view .order-filters select { width:162px; font-weight:600 }
+.kitchen-board { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; padding:0 16px 0 8px }
+.kitchen-lane { display:flex; flex-direction:column; gap:12px; min-width:0 }
+.lane-heading,.ticket-top,.kitchen-ticket button { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.lane-heading { padding:3px 8px 7px }
+.pos .lane-heading h2 { font-size:20px; margin:0 }
+.kitchen-tag { display:inline-flex; align-items:center; gap:7px; font-weight:700; font-size:12px; color:#586859; background:var(--soft); border-radius:20px; min-width:105px; padding:5px 10px; white-space:nowrap }
+.kitchen-tag::before { content:""; width:8px; height:8px; border-radius:50%; background:currentColor }
+.lane-heading .kitchen-tag { min-width:114px }
+.lane-Preparing .kitchen-tag { color:#ad5c03; background:#fff0d6 }
+.lane-Ready .kitchen-tag { color:#2465c4; background:#e8f1ff }
+.kitchen-ticket .late { color:#c43637; background:#fce8e7 }
+.pos .kitchen-ticket { padding:8px 10px 8px 12px; overflow-wrap:anywhere }
+.ticket-top { color:#516052; font-size:12px }
+.ticket-top a { font:750 17px var(--font-jakarta); color:var(--dark); min-width:27% }
+.ticket-top a:hover { color:var(--green); text-decoration:underline }
+.ticket-top .kitchen-tag { margin-left:auto }
+.kitchen-lines { display:flex; flex-wrap:wrap; gap:0 12px; margin-top:6px }
+.kitchen-lines b { font-weight:750 }
+.kitchen-ticket p { font-size:11px; margin:4px 0 8px }
+.kitchen-ticket button { width:100%; min-height:42px; border:1px solid var(--rule); border-radius:9px; background:white; font-size:14px; font-weight:750; padding:0 14px }
+.kitchen-ticket button:hover { border-color:var(--green) }
+.kitchen-ticket button svg { stroke-width:3 }
+.lane-Preparing button { background:var(--bright); border-color:var(--bright) }
+.kitchen-empty { padding:28px 10px; text-align:center; border:1px dashed #cdd6c8; border-radius:14px }
+@media(max-width:1270px) {
+  .kitchen-board { gap:12px; padding:0 }
+  .ticket-top a { min-width:0 }
+  .ticket-top .kitchen-tag { min-width:0 }
+}
+@media(max-width:960px) {
+  .kitchen-view .order-filters { display:flex; gap:8px }
+  .kitchen-view .order-filters button { width:auto; flex:1; white-space:nowrap }
+  .kitchen-view .order-filters select { width:auto }
+  .kitchen-board { grid-template-columns:1fr; gap:24px }
+  .kitchen-lane { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start }
+  .lane-heading,.kitchen-empty { grid-column:1/-1 }
+}
+@media(max-width:600px) {
+  .kitchen-view .order-filters { display:grid; grid-template-columns:1fr 1fr; margin:14px 0 }
+  .kitchen-view .order-filters select { grid-column:1/-1; width:100% }
+  .kitchen-lane { grid-template-columns:1fr }
+}
+.pos .kitchen-view .order-filters select {
+  appearance:none; padding:0 32px 0 12px; cursor:pointer;
+  background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23287a37' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center;
+  transition:border-color .15s,box-shadow .15s;
+}
+.pos .kitchen-view .order-filters select:is(:hover,:focus-visible,:open) {
+  border-color:#8cbd67; box-shadow:0 0 0 3px #90cd511c; outline:none;
+}
+@supports (appearance:base-select) {
+  .pos .kitchen-view .order-filters select,.kitchen-view select::picker(select) { appearance:base-select }
+  .kitchen-view select::picker-icon { display:none }
+  .kitchen-view select::picker(select) {
+    margin-block:6px; border-radius:12px; padding:5px; background:white;
+    border:1px solid var(--rule); box-shadow:0 10px 28px #11180f21;
+  }
+  .kitchen-view option { padding:10px; border-radius:8px; color:#283827; cursor:pointer }
+  .kitchen-view option:checked { background:#ebfdd3; color:var(--green); font-weight:750 }
+  .kitchen-view option:is(:hover,:focus-visible) { background:var(--bright); color:var(--dark) }
+  .kitchen-view option::checkmark { margin-left:auto; order:1 }
+}
+

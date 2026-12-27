@@ -1,0 +1,66 @@
+.billing-columns { display:grid; grid-template-columns:minmax(0,1.31fr) minmax(390px,1fr); gap:16px; margin-top:18px }
+.pos .billing-columns>.panel { display:flex; flex-direction:column; padding:17px; min-height:584px }
+.billing-columns .panel>p { font-size:12px }
+.billing-columns h2 { margin-bottom:3px }
+.bill-list { border:1px solid var(--rule); border-radius:13px; margin:20px -6px 18px; padding:15px 11px 7px }
+.pos .bill-list .order-scroll { margin:0 }
+.bill-list th:first-child { width:29%; border-radius:7px 0 0 7px }
+.bill-list th:last-child { width:32%; border-radius:0 7px 7px 0 }
+.pos .bill-list td { color:#526052; border-bottom:1px solid var(--rule) }
+.bill-list td button { color:var(--dark); font-weight:750 }
+.bill-list tbody tr { cursor:pointer }
+.bill-list tr:hover button { color:var(--green) }
+.pos .bill-list .pill { min-width:118px; text-align:left }
+.bill-list .pill::before { content:""; display:inline-block; width:8px; height:8px; background:currentColor; margin-right:7px; border-radius:50% }
+.bill-list .Pending { background:#fff0d6; color:#a05a00 }
+.bill-list .Cancelled { background:#fce9e7; color:#c02f32 }
+.bill-list footer { display:flex; align-items:center; justify-content:space-between; margin:15px 6px 0; min-height:30px; font-size:12px; color:var(--muted) }
+.bill-list footer button { font-size:20px; width:30px; color:var(--green) }
+.billing-columns button:disabled { opacity:.45; cursor:default }
+.bill-tools,.split-inputs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px }
+.invoice-picker .bill-tools { margin:auto 0 9px }
+dialog .bill-tools { margin-top:20px }
+.bill-tools button,.settlement select,.split-inputs span,.bill-methods button {
+  display:flex; align-items:center; width:100%; border:1px solid var(--rule); border-radius:9px; padding:0 12px;
+  min-height:43px; text-align:left; font-size:14px; color:var(--dark); font-weight:650; background:white;
+}
+.bill-tools button:hover,.bill-methods button:hover,.settlement select:hover { border-color:var(--green) }
+.settlement fieldset { margin-top:10px; min-width:0 }
+.settlement label,.method-label { display:block; font-size:12px; color:#50604f; font-weight:650 }
+.settlement select,.split-inputs span { margin-top:6px }
+.method-label { margin:15px 0 6px }
+.bill-methods { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px }
+.bill-methods button { min-height:38px; font-size:13px; color:#546050 }
+.bill-methods button[aria-pressed=true] { background:var(--dark); color:white }
+.split-inputs { margin:20px 0 0; gap:24px }
+.split-inputs input { width:100%; min-width:0; appearance:textfield; outline:none }
+.split-inputs span:focus-within { border-color:var(--green) }
+.bill-summary { margin-top:auto; padding-top:22px }
+.bill-summary dl { display:grid; gap:12px; border-block:1px solid var(--rule); padding:18px 0 }
+.bill-summary :is(dl div,.collect) { display:grid; grid-template-columns:1.8fr 1fr; align-items:center; font-size:14px; color:#526052 }
+.bill-summary dd { font-weight:750; color:var(--dark); padding-left:14px }
+.bill-summary .collect { padding:15px 0 29px; text-transform:uppercase; color:var(--green); font-weight:750; font-size:12px }
+.pos .collect strong { color:var(--dark); font-size:27px; white-space:nowrap }
+.settlement .primary svg { stroke-width:3 }
+.bill-preview .op { margin:14px 0 }
+@media(max-width:1050px) {
+  .billing-columns { grid-template-columns:1fr }
+  .pos .billing-columns>.panel { min-height:0 }
+}
+@media(max-width:600px) {
+  .billing-view .dash-title>div { flex:1 }
+  .pos .billing-view .stats strong { font-size:21px }
+  .pos .billing-columns>.panel { padding:12px }
+  .pos .bill-list :is(th,td) { padding-inline:4px; font-size:11px }
+  .pos .bill-list .pill { min-width:0; font-size:10px; padding:5px 6px }
+  .bill-methods button,.bill-tools button { padding:6px; font-size:12px }
+  .bill-list { padding:9px 4px }
+  .split-inputs { gap:10px }
+}
+@media print {
+  .pos:has(.bill-preview[open]) :is(.dash-title,.stats,.billing-columns>.panel) { display:none }
+  .pos .bill-preview[open] { position:static; display:block; width:100%; max-height:none; overflow:visible }
+  .bill-preview button { display:none!important }
+  .bill-preview::backdrop { background:white }
+  .billing-columns { display:block }
+}

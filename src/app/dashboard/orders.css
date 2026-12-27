@@ -1,0 +1,87 @@
+.pos .orders-view .dash-title { margin-bottom:20px }
+.orders-view .dash-title svg { stroke-width:3.5 }
+.pos .orders-view .stats article { position:relative; padding:15px 16px 11px }
+.orders-view .metric-icon {
+  position:absolute; right:16px; top:15px; display:grid; place-items:center;
+  width:32px; height:32px; background:#ebfdd3; color:var(--green); border-radius:10px;
+}
+.orders-view .metric-icon svg { stroke-width:2.6 }
+.orders-view article:first-child .metric-icon { background:#192316; color:var(--bright) }
+.orders-view .stats p { padding-right:32px }
+.pos .orders-view .stats strong { margin:3px 0 10px }
+.order-filters { display:flex; flex-wrap:wrap; gap:9px; margin:18px 0 }
+.order-filters :is(button,select) {
+  height:38px; border-radius:8px; border:1px solid var(--rule); background:white;
+  color:#485546; font-size:13px; font-weight:600; width:121px; padding:0 11px; text-align:left;
+}
+.order-filters button[aria-pressed=true] { background:var(--dark); color:white; border-color:var(--dark) }
+.order-filters select { margin-left:auto; width:142px }
+.pos .register { padding:12px 11px 6px; min-width:0 }
+.register-title,.register footer { display:flex; justify-content:space-between; align-items:center; padding-inline:6px }
+.pos .register-title h2 { margin:0 }
+.register-title button,.register footer button { color:var(--green); padding:4px 12px; font-size:12px; font-weight:750 }
+.register-title button { margin-right:5% }
+.pos .register .order-scroll { margin-top:10px }
+.register th:first-child { width:9.7%; border-radius:7px 0 0 7px }
+.register th:nth-child(2) { width:12% }
+.register th:nth-child(3) { width:13% }
+.register th:nth-child(4) { width:12.7% }
+.register th:nth-child(5) { width:10.4% }
+.register th:nth-child(6) { width:10.6% }
+.register th:nth-child(7) { width:13.5% }
+.register th:last-child { border-radius:0 7px 7px 0 }
+.register :is(th,td):last-child { text-align:right }
+.register tbody tr { cursor:pointer; color:#50604f }
+.register td > a { font-weight:800; color:#11180f }
+.register .order-more {
+  display:inline-grid; place-items:center; vertical-align:middle;
+  width:34px; height:34px; border:1px solid var(--rule); border-radius:9px;
+  color:#43513f; background:white; transition:background .15s,border-color .15s;
+}
+.register .order-more svg { fill:currentColor; stroke:none }
+.register .order-more:is(:hover,:focus-visible), .register .order-more:has(+ :popover-open) {
+  background:#ebfdd3; color:var(--green); border-color:#97cf67; filter:none;
+}
+.order-popup {
+  position:fixed; margin:0; inset:auto; width:184px; padding:5px;
+  border:1px solid var(--rule); border-radius:12px; text-align:left;
+  box-shadow:0 8px 26px #11180f1c,0 2px 5px #11180f0a;
+  background:white; color:#11180f;
+}
+.order-popup :is(a,button) {
+  display:flex; gap:10px; align-items:center; width:100%; padding:9px 10px;
+  font-size:13px; font-weight:600; border-radius:7px;
+}
+.order-popup :is(a,button):is(:hover,:focus-visible) { background:var(--soft); color:var(--green); filter:none }
+.pos .order-popup svg { width:16px; height:16px; color:var(--green) }
+.pos .register td { height:51px; border-bottom:1px solid var(--rule) }
+.pos .register .pill { min-width:118px; text-align:left; padding:5px 10px }
+.register .pill::before { content:""; display:inline-block; background:currentColor; width:8px; height:8px; border-radius:50%; margin-right:7px }
+.register .Pending { background:#fff0d6; color:#915507 }
+.register .Served,.register .Completed { background:#ebfdd3; color:var(--green) }
+.register .Confirmed { background:var(--soft); color:#546650 }
+.register .Cancelled { background:#fce9e7; color:#bd4242 }
+.register footer { min-height:26px; color:var(--muted); font-size:12px }
+.register .no-orders { text-align:center; padding:50px 12px }
+.register button:disabled { opacity:.45; cursor:default }
+@media(max-width:1250px) {
+  .order-filters button { width:auto; flex:1 }
+  .pos .register :is(td,th) { padding-inline:8px }
+}
+@media(max-width:960px) {
+  .order-filters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .order-filters select { width:100%; grid-column:span 2 }
+  .register table { min-width:830px }
+}
+@media(max-width:600px) {
+  .orders-view .dash-title { flex-wrap:wrap }
+  .orders-view .metric-icon { width:22px; height:22px; top:10px; right:8px; border-radius:6px }
+  .orders-view .metric-icon svg { width:15px; height:15px }
+  .pos .orders-view .stats article { padding:10px }
+  .orders-view .stats p { min-height:32px; padding-right:22px }
+  .order-filters { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px }
+  .order-filters select { grid-column:1/-1 }
+  .order-filters button { font-size:12px; padding-inline:6px }
+  .register footer { flex-wrap:wrap }
+  .register-title button { margin:0 }
+}

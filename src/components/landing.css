@@ -1,0 +1,259 @@
+.marketing {
+  --ink: #060806;
+  --accent: #aafb1a;
+  --soft: #f4f6f0;
+  --edge: #e0e7db;
+  --green: #287a37;
+  --copy: #687567;
+  --icon: #ebfdd3;
+  --panel: #192316;
+  color: #11180f;
+  background: white;
+  font: 500 16px/1.45 var(--font-manrope);
+}
+.marketing .night {
+  background: var(--ink);
+  color: white;
+  --copy: #b6c1ae;
+  --green: var(--accent);
+  --icon: var(--panel);
+  --edge: var(--panel);
+}
+.marketing .mist { background: var(--soft) }
+.marketing :is(header, section, footer) { padding: 60px max(4.444%, (100% - 1312px)/2) }
+.marketing :is(h1,h2,h3,summary) { font: 750 20px/1.22 var(--font-jakarta) }
+.marketing h2 { font-size: clamp(32px,3.125vw,45px); font-weight: 800; margin: 18px 0 24px }
+.marketing p { color: var(--copy) }
+.marketing section > p { margin-bottom: 44px; font-size: 17px }
+.marketing small { display: block; color: var(--green); font-size: 13px; font-weight: 750 }
+.marketing svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.marketing a, .marketing summary { transition: color .18s, background .18s; cursor: pointer }
+.marketing a:hover { color: var(--accent) }
+.marketing .action {
+  display: inline-flex; justify-content: space-between; align-items: center;
+  padding: 0 15px; width: 190px; max-width: 100%; min-height: 44px;
+  font-size: 14px; font-weight: 700; background: var(--accent); color: var(--ink); border-radius: 10px;
+}
+.marketing .action.white { background: white; border: 1px solid #dce3d6 }
+.marketing .action:hover { background: #caff69; color: var(--ink) }
+.marketing .buttons { display: flex; gap: 16px; margin-top: 38px }
+.marketing header { padding-block: 0 74px }
+.marketing { --nav-height: 80px }
+.marketing [id] { scroll-margin-top: var(--nav-height) }
+.marketing nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--nav-height);
+  padding-inline: max(4.444%, (100% - 1312px)/2);
+  border-bottom: 1px solid var(--edge);
+  font-size: 14px;
+  font-weight: 600;
+}
+.marketing nav .brand { margin-right: auto; width: 194px }
+.marketing .sections button { display: none }
+.marketing nav .join-us {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  white-space: nowrap;
+  height: 42px;
+  padding-inline: 15px;
+  border: 1px solid #687567;
+  border-radius: 10px;
+}
+.marketing nav .join-us:is(:hover, :focus-visible) { border-color: var(--accent); color: var(--accent) }
+.marketing .brand { display: block; width: 240px; max-width: 100% }
+.marketing .navlinks { display: flex; gap: clamp(18px, 2vw, 30px); margin-right: 16px; color: var(--copy) }
+.marketing nav .action { width: 148px; min-height: 42px }
+.marketing .intro {
+  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100dvh - var(--nav-height));
+  display: grid;
+  grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+  padding-block: 24px;
+}
+.marketing .badge, .marketing figcaption {
+  background: var(--panel); border-radius: 20px; padding: 9px 14px; width: 321px;
+  max-width: 100%; font-size: 12px; font-weight: 750; color: var(--accent);
+}
+.marketing .badge::before { content: ""; display: inline-block; width: 8px; height: 8px; background: currentColor; border-radius: 50%; margin-right: 10px }
+.marketing h1 { font-size: min(5vw,72px); font-weight: 800; line-height: 1.15; margin: 15px 0 23px }
+.marketing em { color: var(--accent); font-style: normal }
+.marketing .intro p { font-size: 19px; line-height: 28px }
+.marketing .intro .action { width: 217px }
+.marketing .intro .white { width: 195px }
+.marketing .intro img { border-radius: 18px; background: white; padding: 10px }
+.marketing figcaption { margin: 13px 0 0 auto; font-size: 11px; width: 347px; color: white }
+.marketing .venues { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--edge); gap: 16px; padding: 46px 0 64px }
+.marketing .venues > div, .marketing .heading { display: flex; gap: 15px; align-items: center }
+.marketing .symbol { display: grid; place-items: center; border-radius: 11px; width: 46px; height: 46px; flex: none; background: var(--icon); color: var(--green) }
+.marketing .venues .symbol { width: 52px; height: 52px }
+.marketing .venues h3 { font-size: 22px }
+.marketing .venues p { font-size: 14px; margin-top: 8px }
+.marketing .loop, .marketing .automation { padding: 24px; border-radius: 18px }
+.marketing .loop { background: var(--panel); min-height: 172px }
+.marketing .loop h2, .marketing .automation h2 { font-size: 30px; margin: 13px 0 17px }
+.marketing .loop small, .marketing .automation small { font-size: 12px }
+.marketing .pair, .marketing .four { display: grid; gap: 20px 18px; grid-template-columns: repeat(2,minmax(0,1fr)) }
+.marketing .four { grid-template-columns: repeat(4,minmax(0,1fr)) }
+.marketing :is(article, .toolkit details) { border-radius: 14px; border: 1px solid var(--edge); padding: 21px }
+.marketing article:not(.night), .marketing .toolkit details { background: white }
+.marketing article p, .marketing .heading p { font-size: 13px; margin-top: 7px }
+.marketing #product { padding-bottom: 82px }
+.marketing #product h3 { font-size: 23px }
+.marketing .preview { margin-top: 30px; aspect-ratio: 603/270; background: var(--soft); border-radius: 12px; overflow: hidden }
+.marketing .preview img { width: 100%; height: 100%; object-fit: contain }
+.marketing #how { padding-block: 51px }
+.marketing #how article { min-height: 225px }
+.marketing #how .symbol { margin: 10px 0 20px }
+.marketing #how h3 { font-size: 18px }
+.marketing #how article p { margin-top: 16px }
+.marketing .automation { margin-top: 36px }
+.marketing .automation h2 { font-size: 28px }
+.marketing .automation p { font-size: 15px }
+.marketing ol { display: flex; gap: 24px; margin-top: 34px }
+.marketing ol li { flex: 1; padding: 15px; font-size: 14px; font-weight: 700; position: relative; background: var(--panel); border-radius: 9px }
+.marketing ol li:not(:last-child)::after { content: "→"; position: absolute; right: -19px; color: var(--accent) }
+.marketing #solutions { padding-bottom: 71px }
+.marketing #solutions > h2 { font-size: 40px }
+.marketing #solutions article { min-height: 170px; padding: 17px }
+.marketing #solutions .symbol { width: 42px; height: 42px; margin-bottom: 17px }
+.marketing #guide h2 { margin: 42px 0 12px; font-size: 31px }
+.marketing #guide > p { font-size: 15px; margin-bottom: 40px }
+.marketing .toolkit { align-items: start; gap: 17px }
+.marketing .toolkit details { padding: 0; font-size: 14px }
+.marketing .toolkit details:is(:hover,[open]) { border-color: var(--green) }
+.marketing summary { list-style: none }
+.marketing summary::-webkit-details-marker { display:none }
+.marketing .toolkit summary { font: 500 13px/1.45 var(--font-manrope); color: var(--copy); padding: 18px; min-height: 114px }
+.marketing .toolkit strong { display: flex; align-items: center; gap: 13px; color: #11180f; margin-bottom: 26px; font-size: 15px }
+.marketing .toolkit svg { color: var(--green) }
+.marketing .toolkit details div { padding: 0 18px 18px }
+.marketing .toolkit p { margin-top: 8px }
+.marketing #reports { padding-bottom: 46px }
+.marketing .reports { display:grid; grid-template-columns:62% 1fr; gap: 3.3% }
+.marketing .reports figure { padding: 6px; border-radius: 16px; background: white }
+.marketing .reports img { margin: auto; width: 90% }
+.marketing .reports .heading { padding: 26px 0 50px; border-bottom: 1px solid var(--edge) }
+.marketing #pricing { padding-block: 50px 25px }
+.marketing #pricing h2 { font-size: 38px }
+.marketing #pricing h3 { font-size: 24px }
+.marketing #pricing article { display: flex; flex-direction: column; min-height: 295px }
+.marketing #pricing article p { margin: 14px 0; font-size: 14px }
+.marketing .rates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  margin: 6px 0 22px;
+  font-size: 14px;
+}
+.marketing .rates strong { font: 800 28px/1.3 var(--font-jakarta); color: var(--green) }
+.marketing .rates span:last-child strong { font-size: 21px; color: inherit }
+.marketing #pricing li { margin-bottom: 15px; font-size: 14px; font-weight: 600 }
+.marketing #pricing li::before { content: "✓"; color: var(--green); margin-right: 14px }
+.marketing #pricing .action { margin-top: auto; width: 260px }
+.marketing #faq { padding-bottom: 39px }
+.marketing #faq > p { margin-bottom: 15px }
+.marketing #faq details { padding: 12px 0; border-bottom: 1px solid var(--edge); font-size: 14px }
+.marketing #faq summary { font-size: 17px; display:flex; justify-content:space-between; gap: 15px }
+.marketing #faq summary::after { content: "⌄"; color: var(--copy) }
+.marketing #faq details:not([open]) summary::after { transform: rotate(-90deg) }
+.marketing #faq details p { margin-top: 8px }
+.marketing #about > p { max-width: 78ch; margin-bottom: 28px }
+.marketing #stories { padding: clamp(20px, 3vw, 36px); border-radius: 16px }
+.marketing .service-examples { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 24px; margin-top: 20px }
+.marketing .service-examples h4 { font-weight: 750; color: var(--green); margin-bottom: 6px }
+.marketing .service-examples p { font-size: 15px; line-height: 1.6 }
+.marketing footer { padding-block: 46px 28px }
+.marketing footer > p:last-child { font-size: 11px; margin-top: 44px }
+.marketing .footlinks { display:grid; grid-template-columns: 2.4fr repeat(3,1fr); gap: 16px; border-top: 1px solid var(--edge); margin-top: 36px; padding-top: 30px; font-size: 13px; color: var(--copy) }
+.marketing .footlinks strong { display:block; color:white; font-size:14px; margin-bottom: 12px }
+.marketing .footlinks a { display:block; line-height: 24px }
+.marketing .footlinks p { margin-top: 18px }
+@media (max-width: 1100px) {
+  .marketing .four { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .marketing nav .brand { width: 155px }
+  .marketing .intro p { font-size: 16px }
+  .marketing .reports .heading { padding: 14px 0 }
+  .marketing .reports { align-items:center }
+  .marketing .intro .buttons { gap: 6px }
+  .marketing .intro .action { padding: 10px; font-size: 12px }
+  .marketing ol { gap: 20px }
+}
+@media (max-width: 880px) {
+  .marketing { --nav-height: 68px }
+  .marketing .sections { order: 1 }
+  .marketing .sections button { display: grid; place-items: center; width: 36px; height: 44px; cursor: pointer }
+  .marketing .navlinks {
+    display: none; position: absolute; top: 100%; inset-inline: 0;
+    margin: 0; padding: 10px 5%; background: var(--ink);
+    border-bottom: 1px solid var(--edge);
+  }
+  .marketing .navlinks a { display: block; padding-block: 12px }
+  .marketing button[aria-expanded="true"] + .navlinks { display: block }
+  .marketing .reports { display:block }
+  .marketing .intro { grid-template-columns: minmax(0, 1fr); align-content: center }
+  .marketing .intro figure { width: min(100%, 55dvh); justify-self: center }
+  .marketing h1 { font-size: min(8vw, 6dvh) }
+  .marketing .intro .action { font-size:14px; padding: 0 15px }
+  .marketing .pair { grid-template-columns: minmax(0,1fr) }
+  .marketing .venues > div { align-items:start; flex-direction:column }
+  .marketing ol { flex-direction: column }
+  .marketing ol li:not(:last-child)::after { right:50%; bottom:-20px; transform:rotate(90deg) }
+  .marketing .reports figure { margin-bottom:16px }
+}
+@media (max-width: 600px) {
+  .marketing :is(header,section,footer) { padding: 36px 20px }
+  .marketing header { padding-top: 0 }
+  .marketing { --nav-height: 62px }
+  .marketing nav { padding-inline: 12px; gap: 7px }
+  .marketing nav .brand { min-width: 0; width: 140px }
+  .marketing nav .action { flex: none; font-size: 12px; min-height: 36px; padding-inline: 9px }
+  .marketing nav .action svg { display:none }
+  .marketing nav .join-us { font-size: 12px; gap: 4px; height: 36px; padding-inline: 8px }
+  .marketing .brand { width: min(43vw,169px) }
+  .marketing nav .action { width: auto }
+  .marketing .intro { padding-block: 16px }
+  .marketing .badge { width:fit-content; font-size:10px; padding:7px 10px }
+  .marketing h1 { font-size: 10vw; margin: 22px 0 16px }
+  .marketing .intro p { font-size: 14px; line-height: 22px }
+  .marketing .buttons { flex-direction: column; margin-top: 20px }
+  .marketing .intro .white, .marketing .venues, .marketing .loop :is(small,p) { display:none }
+  .marketing .buttons .action { width: 100% }
+  .marketing .intro img { border-radius: 10px; padding:5px }
+  .marketing figcaption { background: none; margin: 22px 0 0; padding:0 }
+  .marketing .loop { padding:0; min-height:0; background:none }
+  .marketing .loop h2 { color:var(--accent); font-size: clamp(14px,4.3vw,20px); margin:0 }
+  .marketing :is(#product,#solutions,#how,#pricing,#reports,#faq,footer) h2 { font-size:25px; margin:12px 0 14px }
+  .marketing section > p { font-size:14px; margin-bottom: 24px }
+  .marketing .four { grid-template-columns: minmax(0,1fr) }
+  .marketing #pricing article { min-width: 0; padding: 16px }
+  .marketing #pricing .action { width: 100% }
+  .marketing #product, .marketing #solutions { padding-bottom:40px }
+  .marketing #product h3 { font-size:18px }
+  .marketing .preview { margin-top: 20px }
+  .marketing :is(#product,#how,#solutions) article { padding:15px; min-height:auto }
+  .marketing :is(#how,#solutions) article .symbol { float:left; margin:0 14px 10px 0 }
+  .marketing #how article small { float:right; margin-left:8px }
+  .marketing #how article p { margin-top:6px }
+  .marketing .toolkit { gap: 10px }
+  .marketing .toolkit summary { min-height:auto; padding:14px 18px }
+  .marketing .toolkit strong { margin-bottom:8px }
+  .marketing .footlinks { grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 600px) and (max-height: 700px) {
+  .marketing .intro { gap: 12px; padding-block: 10px }
+  .marketing h1 { margin: 12px 0; font-size: min(10vw, 5.5dvh) }
+  .marketing .intro .buttons { margin-top: 12px }
+  .marketing .intro figure { width: min(100%, 44dvh) }
+  .marketing figcaption { margin-top: 8px }
+}
+

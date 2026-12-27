@@ -1,0 +1,33 @@
+.access {display:grid;grid-template-columns:52.78% 1fr;min-height:100dvh;background:white;color:#11180f;font:500 14px/1.45 var(--font-manrope)}
+.access section {background:#060806;color:white;padding:44px 6.32%;display:flex;align-items:flex-start;flex-direction:column}
+.access h2,.access h1 {font:800 38px/1.23 var(--font-jakarta)}
+.access h2 {font-size:clamp(36px,3.7vw,53px);margin:clamp(25px,6.5vh,62px) 0 30px}
+.access h2 span {color:#aafb1a}
+.access section p {color:#b6c1ae;font-size:19px;margin-bottom:clamp(25px,5vh,48px)}
+.access section>img {width:min(100%,72vh);background:white;border-radius:16px;padding:8px}
+.access>div {display:grid;place-items:center;padding:40px 8%}
+.access form {width:min(100%,480px)}
+.access form>p:first-of-type {color:#687567;font-size:17px;margin:14px 0 44px}
+.access label {display:block;font-size:12px;font-weight:700;margin:13px 0 6px}
+.access input,.access .submit {width:100%;height:44px;padding:0 14px;border-radius:10px;border:1px solid #dce4d7;font-size:14px;font-weight:500;outline-color:#287a37}
+.access label input {margin-top:6px}
+.access button,.access summary,.access a {color:#287a37;font-weight:750;cursor:pointer}
+.access .pass {position:relative}
+.access .pass input {padding-right:72px}
+.access .pass button {position:absolute;right:14px;top:12px;font-size:13px}
+.access details {margin:13px 0;text-align:right;font-size:13px}
+.access summary {list-style:none}
+.access .submit {display:flex;align-items:center;justify-content:space-between;color:#060806;font-weight:750;background:#aafb1a;border:none;margin:22px 0 14px}
+.access .submit span {font-size:22px}
+.access small,.access footer,.access .fill-demo {font-size:13px}
+.access small,.access footer {color:#687567}
+.access .fill-demo {display:block;margin:10px 0}
+.access [role=alert] {color:#aa3128}
+@media(max-width:800px){
+  .access {display:block}
+  .access section {padding:20px 6%}
+  .access section>:not(a) {display:none}
+  .access section img {width:180px}
+  .access>div {padding:40px 6%}
+  .access h1 {font-size:30px}
+}

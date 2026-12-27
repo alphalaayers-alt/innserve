@@ -1,0 +1,29 @@
+.stock-tabs { display:flex; flex-wrap:wrap; gap:12px; margin:18px 0 }
+.stock-tabs a { width:148px; padding:9px 11px; border:1px solid var(--rule); border-radius:8px; background:white; color:#485546; font-weight:600 }
+.stock-tabs a:hover { border-color:var(--green) }
+.stock-tabs a[aria-current] { color:white; background:var(--dark); border-color:var(--dark) }
+.stock-view .register-title button { margin-right:4% }
+.stock-view .register th { width:auto }
+.stock-view .register th:first-child { width:19% }
+.stock-view .register th:nth-child(2) { width:13% }
+.stock-view .register tbody tr { cursor:default }
+.stock-view .register td:first-child { font-weight:750; color:var(--dark) }
+.stock-view .register .order-more { border-color:transparent }
+.stock-view .order-popup button:hover { background:#ebfdd3 }
+.stock-view dialog form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:14px }
+.stock-view dialog form :is(p,button,label:first-child) { grid-column:1/-1 }
+.stock-view [role=alert] { color:#b32a30 }
+.stock-view dialog form button { justify-content:center }
+@media(max-width:960px) {
+  .stock-tabs { gap:7px }
+  .stock-tabs a { flex:1; white-space:nowrap }
+}
+@media(max-width:600px) {
+  .stock-tabs a { flex:1 1 28%; font-size:12px; padding:9px 6px }
+  .stock-view .dash-title>div { flex:1 }
+  .stock-view .register-title { gap:10px }
+  .stock-view .register-title h2 { font-size:14px }
+  .stock-view .register-title button { margin:0; white-space:nowrap; padding:4px }
+  .pos .stock-view .stats strong { font-size:clamp(18px,5.5vw,26px) }
+  .stock-view dialog form { grid-template-columns:1fr }
+}

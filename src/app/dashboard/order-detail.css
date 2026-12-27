@@ -1,0 +1,77 @@
+.order-detail .dash-title { margin-bottom:22px }
+.order-detail .dash-title svg,.order-detail .order-bill svg { stroke-width:3.5 }
+.order-picker { margin-top:5px; color:var(--muted); font-size:14px }
+.order-picker select { max-width:100%; padding:0 6px 0 0; background:transparent }
+.order-detail .panel { padding:17px; min-width:0 }
+.order-detail h2 { margin-bottom:4px }
+.order-detail p { font-size:12px }
+.order-progress ol { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:16px; margin:16px 22px 0 0; padding:0 }
+.order-progress li { background:var(--soft); color:var(--muted); padding:7px 12px; border-radius:8px; font-weight:700 }
+.order-progress .reached { background:#ebfdd3; color:var(--green) }
+.order-progress li:has(button) { padding:0 }
+.order-progress li button { width:100%; text-align:inherit; padding:7px 12px }
+.order-progress li button:hover { color:var(--green); background:#ebfdd3; border-radius:inherit }
+.order-columns { margin-top:16px; display:grid; grid-template-columns:minmax(0,2.05fr) minmax(315px,1fr); gap:16px }
+.order-detail .order-items { display:flex; flex-direction:column; padding:14px 11px 11px }
+.order-items h2,.order-items p { padding-inline:6px }
+.order-items .order-scroll { margin:8px 0 12px }
+.order-items th:first-child { border-radius:7px 0 0 7px; width:34% }
+.order-items th:last-child { border-radius:0 7px 7px 0; width:29% }
+.order-items :is(th,td) { padding-inline:11px }
+.order-items td:first-child { white-space:normal; overflow-wrap:anywhere; font-weight:750 }
+.order-items tr:last-child td { border-bottom:1px solid var(--rule) }
+.order-items .pill { text-align:left; min-width:118px }
+.order-items .pill::before { content:""; display:inline-block; margin-right:8px; width:8px; height:8px; background:currentColor; border-radius:50% }
+.order-items .Served { background:#ebfdd3; color:var(--green) }
+.order-items p:last-child { margin-top:auto }
+.order-detail .order-service,.order-detail .order-bill { padding:18px 17px }
+.order-service h2 { margin-bottom:18px }
+.order-service label { display:block; color:var(--muted); font-size:12px; font-weight:650; margin-bottom:10px }
+.order-service button,.order-actions button {
+  display:block; width:100%; text-align:left; background:white; color:#11180f;
+  border:1px solid var(--rule); border-radius:10px; padding:10px 13px;
+  font-size:14px; min-height:42px; line-height:1.4; font-weight:600; overflow-wrap:anywhere;
+}
+.order-service button { margin-top:6px }
+.order-detail .order-actions { padding:18px 17px }
+.order-actions>div { margin-top:14px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px 18px; padding-right:10px }
+.order-actions button { font-weight:700 }
+.order-actions button:last-child { background:#fce9e7; color:#bd4242; border-color:transparent }
+.order-detail :is(.order-actions,.order-service) button:enabled:hover { border-color:var(--green) }
+.order-detail button:disabled { opacity:.6; cursor:default }
+.order-bill { display:flex; flex-direction:column }
+.order-bill dl { display:grid; gap:18px; margin:18px 0 23px }
+.order-bill dl div { display:grid; grid-template-columns:2fr 1fr; color:var(--muted); font-weight:650 }
+.order-bill dd { color:#11180f; font-size:14px; font-weight:750 }
+.order-bill .primary { margin-top:auto }
+.order-detail .edit-line { display:grid; grid-template-columns:minmax(0,2fr) minmax(60px,.6fr) minmax(82px,1fr) 28px; align-items:end; gap:8px }
+.order-detail .edit-line button { font-size:22px; height:42px; color:#bd4242 }
+.order-detail .append { color:var(--green); font-weight:750; padding-block:16px }
+.order-detail [role=alert] { color:#bd4242; margin-top:10px }
+@media(max-width:1280px){
+  .order-progress ol { gap:8px; margin-right:0 }
+  .order-progress li { padding:7px 5px; text-align:center; font-size:12px }
+  .order-actions>div { gap:9px; padding-right:0 }
+  .order-actions button { font-size:13px; padding-inline:9px }
+}
+@media(max-width:960px){
+  .order-columns { grid-template-columns:minmax(0,1fr) }
+  .order-progress ol { grid-template-columns:repeat(4,minmax(0,1fr)) }
+}
+@media(max-width:600px){
+  .order-detail .dash-title { flex-wrap:wrap; margin-bottom:16px }
+  .order-detail .panel { padding:12px }
+  .order-progress ol { gap:5px }
+  .order-progress li { font-size:10px; padding:7px 1px }
+  .order-progress li button { padding:7px 1px }
+  .order-actions>div { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .order-items table { table-layout:fixed }
+  .order-items .pill { min-width:0; padding:4px; font-size:10px }
+  .order-items .pill::before { display:none }
+  .order-items :is(th,td) { padding-inline:2px; font-size:10px; white-space:normal; overflow-wrap:anywhere }
+  .order-items th:first-child { width:27% }
+  .order-items th:nth-child(2) { width:10% }
+  .order-items th:last-child { width:25% }
+  .order-detail .edit-line { grid-template-columns:1fr 1fr 28px }
+  .order-detail .edit-line label:first-child { grid-column:1/-1 }
+}

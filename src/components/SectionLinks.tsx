@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 
 export function SectionLinks() {
@@ -26,8 +27,9 @@ export function SectionLinks() {
       </button>
       <div id="section-links" className="navlinks" onClick={() => setOpen(false)}>
         <a href="#product">Product</a>
-        <a href="#solutions">Solutions</a>
+        <a href="#solutions">By role</a>
         <a href="#how">How it works</a>
+        <Link href="/features">All features</Link>
         <a href="#pricing">Plans</a>
         <a href="#faq">FAQ</a>
       </div>

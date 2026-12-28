@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 export type Settlement = {method:string;discount:number;upi:number;cash:number;total:number};
 export type Order = { id: number; table: string; type: string; amount: number; status: string; items?: string[];
-  payment?:Settlement; sentAt?: number; prices?: number[]; tax?: number; created?: string; customer?: string; archived?: boolean; waiter?: string
+  payment?:Settlement; sentAt?: number; prices?: number[]; tax?: number; created?: string; customer?: string; customerId?:string; visitDate?:string; archived?: boolean; waiter?: string
 };
 export const closed = (order:Order) => ["Cancelled","Completed","Paid"].includes(order.status);
 export const orderTime = () => new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});

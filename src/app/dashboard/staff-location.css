@@ -1,0 +1,26 @@
+.location-grid {display:grid;grid-template-columns:2.12fr 1fr;gap:16px}
+.pos .location-grid .panel {padding:18px 17px 24px}
+.location-grid .panel>p {font-size:12px}
+.venue-map {margin-top:18px;position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,1fr);gap:10% 4.8%;padding:4% 4% 11%;aspect-ratio:1.22;background:#e8f4e9;border-radius:14px;overflow:hidden;container-type:inline-size}
+.venue-map>div {background:white;border-radius:9%}
+.venue-map:before,.venue-map:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 46.5%,#e1e7df 46.5% 52.5%,transparent 52.5%)}
+.venue-map:after {background:repeating-linear-gradient(transparent 0 19.4%,#e1e7df 19.4% 22%,transparent 22% 24%);z-index:1}
+.venue-map :is(span,b) {position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;z-index:2}
+.boundary {left:50%;top:48%;aspect-ratio:1;border:2px solid var(--green);border-radius:50%;background:#287a3719;transition:width .25s}
+.venue-map b {left:50%;top:47%;width:14%;height:13.5%;background:var(--dark);color:white;border-radius:12%;font-size:clamp(11px,2.4cqw,18px)}
+.staff-marker {background:var(--bright);width:5.6%;min-width:22px;aspect-ratio:1;border-radius:50%;font-weight:750;font-size:clamp(10px,2cqw,14px)}
+.venue-map small {position:absolute;bottom:3%;left:2.7%;color:#546452;font-size:12px;z-index:2}
+.live-positions {display:flex;flex-direction:column}
+.pos .live-positions .pill {text-align:left;min-width:108px;font-size:11px}
+.live-positions .pill:before {content:"";display:inline-block;width:8px;height:8px;background:currentColor;border-radius:50%;margin-right:6px}
+.pos .live-positions>.pill {align-self:flex-start;margin:12px 0 24px;min-width:122px}
+.live-positions label {font-size:12px;color:#526250;font-weight:600;margin-bottom:12px}
+.live-positions select,.live-positions button.outline {display:block;width:100%;text-align:left;margin-top:5px;border:1px solid var(--rule);border-radius:8px;background:white;color:var(--dark);height:43px;padding:0 12px;font-size:14px;font-weight:600}
+.live-positions button.outline:not(:focus-visible) {outline:none}
+.live-positions select:hover,.live-positions button:hover {border-color:var(--green)}
+.position-list {margin-top:5px}
+.position-list>div {display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:60px;border-bottom:1px solid var(--rule)}
+.position-list p {font-size:11px}
+.pos .live-positions .location-note {margin:36px 0 auto;padding-bottom:28px;font-size:13px}
+@media(max-width:1200px){.location-grid {grid-template-columns:1fr 310px}.venue-map {aspect-ratio:auto;height:calc(100% - 66px);min-height:430px}}
+@media(max-width:1000px){.location-grid {grid-template-columns:1fr}.venue-map {height:auto;min-height:0;aspect-ratio:1.22}}

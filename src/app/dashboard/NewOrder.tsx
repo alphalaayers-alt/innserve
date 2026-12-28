@@ -1,3 +1,4 @@
+import { useCustomers } from "./customerData";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { tableStatus } from "./floor";
@@ -41,6 +42,8 @@ export function NewOrder({user,floor,orders,nextId,saveTickets}:Props) {
   const gst = Math.round(lines.reduce((sum,item)=>sum+Math.round(item.price*100)*qty[item.name]*item.rate/100,0));
   const total = (subtotal+gst)/100;
   const seated = type==="Dine-in" || type==="QR order";
+  const [customers,saveCustomers]=useCustomers(user.email);
+  const guest=seated&&table?customers.find(row=>row[8]===table):undefined;
   const canSend = lines.length>0 && !sending && (!seated || Boolean(table && waiter));
   function adjust(name:string,delta:number) {
     setQty(prev=>({...prev,[name]:Math.max(0,(prev[name]||0)+delta)}));
@@ -57,7 +60,9 @@ export function NewOrder({user,floor,orders,nextId,saveTickets}:Props) {
     const items = lines.map(({name})=>qty[name]+" × "+name);
     if (note.trim()) items.push("Note: "+note.trim());
     if (saveTickets([{id:nextId,type,table:seated?table:"Guest",waiter:seated?waiter:"Counter",
+      customer:guest?.[0],customerId:guest?.[7],visitDate:new Date().toLocaleDateString("sv-SE"),
       status:"Confirmed",sentAt:Date.now(),created:orderTime(),items,prices:lines.map(item=>item.price),tax:gst/100,amount:total}])) {
+      if(guest)saveCustomers(customers.map(r=>r===guest?[...r.slice(0,8),"",...r.slice(9)]:r));
       setSending(true);
       router.replace("/dashboard/kitchen");
     }
@@ -97,6 +102,7 @@ export function NewOrder({user,floor,orders,nextId,saveTickets}:Props) {
               {["Dine-in","Walk-in","QR order","Takeaway","Delivery"].map(t=><option key={t}>{t}</option>)}
             </select>
           </div>
+          {guest&&<div>Customer · {guest[0]}</div>}
           <small>CURRENT ORDER</small>{lines.length>0 && <strong>#{nextId}</strong>}
           {seated && <div className="entry-assignment">
             <label><span><svg aria-hidden viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="12" rx="3"/><path d="M9 3h6M9 21h6M2 10v4m20-4v4"/></svg>Available table</span>

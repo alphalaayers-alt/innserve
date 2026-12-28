@@ -1,0 +1,24 @@
+.pos .bell[data-unread="0"]::after {display:none}
+.inbox .order-filters {align-items:center;gap:11px}
+.inbox .order-filters button {width:133px}
+.inbox-columns {display:grid;grid-template-columns:2.12fr 1fr;gap:16px}
+.pos .inbox .register {padding:17px;min-height:660px}
+.inbox .register>p {font-size:12px}
+.inbox .notice {display:grid;grid-template-columns:44px 1fr auto;align-items:start;text-align:left;gap:14px;width:100%;padding:16px 0;min-height:86px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.inbox .notice:hover {background:var(--soft)}
+.notice-icon {display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#ebfdd3;color:var(--green)}
+.pos .notice-icon svg {width:23px;height:23px}
+.notice b {font-size:15px;font-weight:750}
+.notice small {display:block;font-size:13px;color:var(--muted);margin-top:5px}
+.pos .inbox .pill {min-width:126px;font-size:12px;margin-top:14px}
+.pos .notice .pill {margin-top:8px}
+.notice-message {font-size:16px;margin:26px 0 48px;overflow-wrap:anywhere}
+.notice-field {font-size:12px;color:var(--muted);font-weight:700;margin-bottom:36px}
+.notice-field div,.inbox .inbox-action,.inbox .primary {display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;border:1px solid var(--rule);border-radius:9px;min-height:42px;padding:0 14px;color:var(--dark);width:100%;margin-top:10px}
+.notice-field div {margin-top:5px;font-weight:600}
+.inbox .order-filters .inbox-action {margin:0 0 0 auto;width:182px}
+.inbox .inbox-action:disabled {opacity:.6;cursor:default}
+.inbox .inbox-action svg,.inbox .primary svg {stroke-width:3}
+@media(max-width:1320px){.inbox .order-filters button {width:auto;flex:1}.inbox .order-filters .inbox-action {min-width:146px}}
+@media(max-width:1100px){.inbox .order-filters {display:grid;grid-template-columns:repeat(4,1fr)}.inbox .order-filters .inbox-action {grid-column:span 2;width:100%}.inbox-columns {grid-template-columns:1.8fr 1fr}.pos .notice .pill {min-width:85px}}
+@media(max-width:900px){.inbox-columns {grid-template-columns:1fr}.pos .inbox .register {min-height:auto}.inbox .order-filters {grid-template-columns:repeat(3,1fr);gap:6px}.inbox .order-filters .inbox-action {grid-column:1/-1}.inbox .notice {gap:8px;grid-template-columns:32px 1fr auto}.notice-icon {width:32px;height:32px}.notice b {font-size:13px}.notice small {font-size:11px}.pos .notice .pill {min-width:0;font-size:10px;padding:5px 7px}.notice-message {margin:20px 0}}

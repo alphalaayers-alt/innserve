@@ -256,4 +256,97 @@
   .marketing .intro figure { width: min(100%, 44dvh) }
   .marketing figcaption { margin-top: 8px }
 }
+/* Public marketing and enquiry pages */
+.marketing { --copy:#526251; overflow-wrap:anywhere }
+.marketing :is(a,button,summary,input,textarea,select):focus-visible { outline:3px solid var(--green); outline-offset:4px }
+.marketing button { cursor:pointer }
+.marketing .text-link { display:inline-flex; align-items:center; min-height:44px; font-weight:700 }
+.marketing .intro h1 { font-size:clamp(2.5rem,4.35vw,4.1rem); letter-spacing:-.04em }
+.marketing .intro .badge { width:fit-content }
+.marketing .intro .buttons { align-items:center }
+.marketing .intro figure { min-width:0 }
+.marketing .intro .zoom-preview { width:100%; display:block; cursor:zoom-in }
+.marketing .intro figcaption { margin:12px auto 0; text-align:center; background:transparent; width:auto; padding:0 }
+.marketing .preview-dialog { margin:auto; width:min(96vw,1200px); max-height:92dvh; border-radius:14px; padding:12px }
+.marketing .preview-dialog::backdrop { background:#000b }
+.marketing .preview-dialog button { display:block; margin:0 0 10px auto; font-weight:700; padding:8px }
+.marketing .preview-dialog div { overflow:auto; max-height:77dvh }
+.marketing .preview-dialog img { width:100%; min-width:900px; max-width:none }
+.marketing .walkthrough { display:grid; grid-template-columns:2fr 3fr; gap:30px; align-items:center }
+.marketing .walkthrough button { display:flex; width:100%; align-items:center; gap:16px; padding:15px; border-radius:12px; font-weight:750; text-align:left }
+.marketing .walkthrough span { color:var(--green); font-size:13px }
+.marketing .walkthrough button[aria-pressed=true] { background:var(--ink); color:white }
+.marketing .walkthrough button[aria-pressed=true] span { color:var(--accent) }
+.marketing .walkthrough p { margin:18px 0 0; min-height:5em }
+.marketing .walk-screen { background:var(--soft); border-radius:18px; height:385px; display:grid; place-items:center; padding:15px }
+.marketing .walk-screen img { width:auto; max-height:350px; max-width:100%; border-radius:10px }
+.marketing .read-more,.marketing .service-examples a,.marketing .plan-note a,.public-page main a { display:inline-block; color:var(--green); font-weight:750; margin-top:14px }
+.marketing #solutions .four { grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr)) }
+.marketing #about { padding-block:38px }
+.marketing #pricing .plan-note { margin:22px 0 0; font-size:14px }
+.marketing #pricing .rates { flex-wrap:wrap; height:auto; gap:8px }
+.marketing #pricing article p { font-size:15px }
+.marketing #pricing .rates span { white-space:normal }
+.marketing #faq summary { cursor:pointer }
+.public-page .public-title h1 { max-width:25ch; font-size:clamp(2rem,4vw,3.6rem); letter-spacing:-.035em }
+.public-page .public-title p { margin-bottom:0; max-width:65ch }
+.public-page footer { display:flex; flex-wrap:wrap; gap:22px; align-items:center }
+.public-page .notice>div { max-width:780px; margin:auto }
+.public-page #guide h2 { margin-top:0 }
+.public-page :is(.public-story,.notice) h2 { font-size:23px; margin:0 0 8px }
+.public-page :is(.public-story,.notice) p { margin-bottom:26px }
+.public-page .public-story { display:grid; grid-template-columns:1fr 1.2fr; gap:32px; align-items:center }
+.public-page .public-story img { height:auto; border-radius:16px; border:1px solid var(--edge) }
+.lead-card { margin:auto; max-width:800px; background:white; border:1px solid var(--edge); border-radius:18px; padding:clamp(18px,3vw,36px) }
+.lead-card fieldset { display:grid; grid-template-columns:1fr 1fr; gap:20px }
+.lead-card label { min-width:0; font-size:14px; font-weight:700 }
+.lead-card :is(input,select,textarea) { width:100%; display:block; border:1px solid #9bac98; border-radius:9px; padding:10px; min-height:46px; margin-top:6px; font-size:16px; font-weight:500 }
+.lead-card .full { grid-column:1/-1 }
+.lead-card p { margin-top:18px; font-size:14px }
+.public-page .lead-card a { margin:0 }
+.lead-card [role=alert] { color:#a12222 }
+.lead-card button { margin-top:18px }
+.lead-card button:disabled { opacity:.6 }
+@media(max-width:1050px) and (min-width:881px) {
+  .marketing .navlinks { gap:12px; margin:0; font-size:12px }
+  .marketing nav .brand { width:130px }
+  .marketing nav { gap:10px; padding-inline:3% }
+}
+@media(max-width:880px) {
+  .marketing .intro { min-height:auto; padding:32px 0 0; gap:22px }
+  .marketing .intro h1 { font-size:clamp(2rem,8.8vw,3rem); margin:14px 0 }
+  .marketing .intro figure { width:min(100%,420px) }
+  .marketing .walkthrough,.public-page .public-story { grid-template-columns:1fr; gap:12px }
+  .marketing .walk-screen { height:auto; min-height:175px }
+  .marketing .walkthrough button { padding:11px }
+  .marketing .walkthrough p { min-height:0 }
+  .marketing .navlinks { max-height:calc(100dvh - var(--nav-height)); overflow:auto }
+}
+@media(max-width:600px) {
+  .marketing .intro .buttons { gap:3px }
+  .marketing .intro .action { font-size:1rem; min-height:48px }
+  .marketing .intro .text-link { font-size:.9rem }
+  .marketing .intro figcaption { font-size:10px }
+  .marketing .walkthrough button { min-height:45px }
+  .marketing .footer-demo { min-height:32px }
+  .lead-card fieldset { grid-template-columns:1fr }
+  .marketing .footlinks { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:365px) {
+  .marketing nav .join-us svg { display:none }
+  .marketing nav { gap:4px; padding-inline:8px }
+}
+.marketing .walkthrough .walk-play { margin-top:10px; width:auto; background:var(--accent); font-size:14px; color:var(--ink) }
+.marketing .expanded-ticket { display:none }
+@media(max-width:880px) {
+  .marketing .preview-dialog .expanded-ticket { display:block; min-width:420px; width:100%; margin-bottom:10px }
+}
+.marketing .action.white:hover { background:#ebfdd3 }
+.marketing .navlinks a:focus-visible { color:white }
+.marketing .intro .zoom-preview:focus-visible { border-radius:14px }
+.marketing .walk-screen { min-width:0; grid-template-columns:minmax(0,1fr) }
+.marketing .walk-screen img { object-fit:contain }
+.marketing .direct-contact { display:flex; flex-wrap:wrap; gap:12px 28px; margin-top:20px; font-weight:700 }
+.marketing #pricing .subscription-tax { color:var(--green); font-weight:700; margin-top:0 }
+.marketing .lead-card .action { width:auto; gap:24px; justify-content:space-between; min-height:46px }
 

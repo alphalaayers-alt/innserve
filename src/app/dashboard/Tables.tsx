@@ -1,3 +1,4 @@
+import { useCustomers } from "./customerData";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { QRCodeCanvas } from "qrcode.react";
@@ -7,7 +8,7 @@ import "./tables.css";
 
 const amount = (n:number) => "₹"+n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
 
-export function Tables({floor,saveFloor,newOrder,orders}:Props) {
+export function Tables({user,floor,saveFloor,newOrder,orders}:Props) {
   const [area,setArea]=useState(-1);
   const [name,select]=useState("T06");
   const [action,setAction]=useState("");
@@ -17,6 +18,8 @@ export function Tables({floor,saveFloor,newOrder,orders}:Props) {
   const {areas,tables,assignments}=floor;
   const visible=tables.filter(t=>area<0||t.area===area);
   const table=visible.find(t=>t.name===name)??visible[0];
+  const [customers]=useCustomers(user.email);
+  const guest=customers.find(row=>row[8]===table?.name);
   const ticket=orders.find(o=>o.table===table?.name&&o.status!=="Paid");
   const waiter=ticket?ticket.waiter??"Ankit Roy":"";
   const status=table?tableStatus(table,orders):"";
@@ -66,6 +69,7 @@ export function Tables({floor,saveFloor,newOrder,orders}:Props) {
         <p>{areas[table.area]} &nbsp;·&nbsp; {table.seats} {table.seats===1?"seat":"seats"}{ticket?.id===1042?"  ·  38 min":""}</p>
         <span className="status" data-state={status}>{status}</span>
         <hr/>
+        {(ticket?.customer||guest)&&<p>Customer · {ticket?.customer||guest?.[0]}</p>}
         {ticket?<><p>Current order</p>
           <h3>#{ticket.id}</h3><p>Waiter: {waiter}</p>
           <p>{ticket.id===1042?"4 items · 2 guests":ticket.type}</p>

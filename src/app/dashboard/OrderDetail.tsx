@@ -80,7 +80,8 @@ function Detail({ticket,orders,floor,saveFloor,saveTickets,nextId,newOrder,updat
     } else if(action==="Cancel order") {
       changes=[{...ticket,status:"Cancelled"}];
     } else if(action==="Customer") {
-      changes=[{...ticket,customer:String(data.get("customer")).trim()}];
+      const customer=String(data.get("customer")).trim();
+      changes=[{...ticket,customer,customerId:customer===ticket.customer?ticket.customerId:undefined}];
     } else {
       const table=String(data.get("table")??ticket.table);
       const server=String(data.get("waiter")??waiter).trim();

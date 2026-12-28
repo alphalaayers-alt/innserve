@@ -1,0 +1,15 @@
+.attendance-view .order-filters {grid-template-columns:repeat(4,minmax(0,169px))}
+.attendance-view .register-title button {margin:0}
+.attendance-view .register .daily th {width:11.5%}
+.attendance-view .register .daily th:first-child {width:17%}
+.attendance-view .register .daily th:nth-child(4) {width:14%}
+.attendance-view .register .daily th:nth-child(5),
+.attendance-view .register .daily th:nth-child(6) {width:10.5%}
+.attendance-view .register .daily th:nth-child(7) {width:13.5%}
+.pos .attendance-view .register td {height:54px}
+.attendance-view .register footer {margin-top:26px}
+@media(max-width:700px){
+  .attendance-view .order-filters {grid-template-columns:repeat(2,1fr)}
+  .attendance-view .register-title {align-items:start}
+  .attendance-view .register-title button {padding:0 2px}
+}

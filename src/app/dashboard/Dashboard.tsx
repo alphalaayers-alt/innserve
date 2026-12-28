@@ -27,11 +27,12 @@ const icons = {
   Toggle: "M3 6h18M3 12h18M3 18h18",
 };
 import { groups, pages, route, type PageName } from "./routes";
+import { Notifications, useInbox } from "./Notifications";
 import { categories, ModuleView } from "./Modules";
 import { useSaved, type Order, type Settlement, money } from "./store";
 
 const baseOrders: Order[] = [
-  { id: 1042, table: "T06", type: "Dine-in", amount: 846.30, prices:[199,179,229], tax:40.30, created:"16:24", status: "Preparing", items: ["2 × Apple juice","1 × Cappuccino","1 × Banana shake"] },
+  { id: 1042, customerId:"sample-a", customer:"Customer A", visitDate:"2026-12-26", table: "T06", type: "Dine-in", amount: 846.30, prices:[199,179,229], tax:40.30, created:"16:24", status: "Preparing", items: ["2 × Apple juice","1 × Cappuccino","1 × Banana shake"] },
   { id: 1041, table: "T12", type: "QR order", amount: 1240, items:["2 × Paneer tikka","Note: No onion · priority"], status: "Ready", created:"16:20", waiter:"Meera Das" },
   { id: 1040, table: "Guest", type: "Walk-in", amount: 536, status: "Paid", created:"16:15", waiter:"Ravi Sen" },
   { id: 1039, table: "Guest", type: "Takeaway", amount: 499, items:["1 × Chicken biryani"], status: "Confirmed", created:"16:10", waiter:"Counter" },
@@ -130,9 +131,12 @@ function Workspace({ user, page }: { user: Profile; page: PageName }) {
       waiter:floor.assignments[o.id]?.waiter??o.waiter??"Ankit Roy",
       payment:settlements[o.id], status:o.status==="Cancelled"?o.status:settlements[o.id]?"Paid":status[o.id]??o.status}))
     .filter(o=>page==="Orders" || page==="Billing" || !["Cancelled","Completed"].includes(o.status));
-  const orderId = useSearchParams().get("order");
+  const inbox=useInbox(user.email,orders,added);
+  const params=useSearchParams();
+  const orderId=params.get("order");
+  const customerProfile=page==="Customers"&&params.has("profile");
   const detail = page === "Orders" && orders.some(order=>order.id===Number(orderId));
-  const parent = page === "Item editor" ? "Menu" : detail || page === "New order" ? "Orders" : categories.find(group=>group.slice(1).includes(page))?.[0];
+  const parent = customerProfile?"Customers":page === "Item editor" ? "Menu" : detail || page === "New order" ? "Orders" : categories.find(group=>group.slice(1).includes(page))?.[0];
   const nextId = Math.max(1042,...added.map(o=>o.id))+1;
   function saveTickets(changes:Order[]) {
     const list=[...changes,...added.filter(o=>!changes.some(c=>c.id===o.id))];
@@ -190,7 +194,7 @@ function Workspace({ user, page }: { user: Profile; page: PageName }) {
           <Link href="/dashboard">Workspace</Link>
           {parent && <><span aria-hidden>/</span><Link href={route(parent)}>{parent}</Link></>}
           <span aria-hidden>/</span>
-          <span aria-current="page">{detail ? "Order detail" : page==="Movements" ? "Stock movements" : page==="Purchases" ? "Purchasing" : page}</span>
+          <span aria-current="page">{customerProfile?"Customer profile":detail ? "Order detail" : page==="Movements" ? "Stock movements" : page==="Purchases" ? "Purchasing" : page==="Location" ? "Staff location" : page}</span>
         </nav>
         <div className="lookup">
           <Icon name="Search" />
@@ -204,11 +208,11 @@ function Workspace({ user, page }: { user: Profile; page: PageName }) {
             {!matches.length && !filteredOrders.length && <p>No matching modules or orders</p>}
           </div>}
         </div>
-        <button className="bell" aria-label="Notifications" onClick={() => open("Notifications")}><Icon name="Notifications" /></button>
+        <button className="bell" data-unread={inbox.unread} aria-label="Notifications" onClick={() => open("Notifications")}><Icon name="Notifications" /></button>
         <button className="manager" aria-label={user.role + " account"} onClick={() => open("Settings")}>{avatar}<span>{user.role}</span>⌄</button>
       </header>
       <main>
-        {page !== "Dashboard" ? <ModuleView nextId={nextId} saveTickets={saveTickets} floor={floor} saveFloor={saveFloor} page={page} user={user} orders={orders} logout={logout}
+        {page === "Notifications" ? <Notifications {...inbox}/> : page !== "Dashboard" ? <ModuleView nextId={nextId} saveTickets={saveTickets} floor={floor} saveFloor={saveFloor} page={page} user={user} orders={orders} logout={logout}
           newOrder={table => router.push(route("New order") + (table ? "?table=" + encodeURIComponent(table) : ""))}
           timing={timing} settle={(id,payment)=>{
             if(payment)return saveSettlements({...settlements,[id]:payment});

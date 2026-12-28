@@ -1,0 +1,18 @@
+.staff-view .order-filters {gap:11px;display:grid;grid-template-columns:repeat(6,minmax(0,142px))}
+.staff-view .order-filters :is(a,button) {width:100%;display:flex;align-items:center;padding:0 11px;height:38px;border:1px solid var(--rule);border-radius:8px;background:white;color:#485546;font-size:13px;font-weight:600}
+.staff-view .order-filters :is(a,button):hover {border-color:var(--green)}
+.staff-view .register th {width:14%}
+.staff-view .register th:first-child {width:17%}
+.staff-view .register th:nth-child(4),.staff-view .register th:nth-child(6) {width:16%}
+.staff-view .register :is(th,td):last-child {width:9%;text-align:left}
+.staff-view .register tbody tr {cursor:default}
+.pos .staff-view .register td strong {color:var(--dark);font-size:13px;font-weight:750;margin:0;line-height:inherit}
+.staff-view .order-filters button[aria-pressed=true] {background:var(--dark);color:white;border-color:var(--dark)}
+.staff-view .register .order-more {border-color:transparent}
+.staff-view .order-more svg {transform:rotate(90deg)}
+.staff-view dialog {max-height:90dvh;overflow:auto}
+.staff-view dialog select {background:var(--soft);cursor:pointer}
+@media(max-width:1020px){
+  .staff-view .order-filters {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .staff-view .order-filters :is(a,button) {font-size:12px;padding:0 5px}
+}

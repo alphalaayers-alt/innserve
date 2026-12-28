@@ -1,0 +1,40 @@
+.profile-columns { display:grid; grid-template-columns:minmax(290px,1fr) minmax(0,2.05fr); gap:16px; min-height:calc(100dvh - 202px) }
+.pos .guest-info { padding:22px 18px; overflow-wrap:anywhere }
+.guest-heading { display:flex; align-items:center; gap:18px; padding:0 4px 26px; margin-bottom:26px; border-bottom:1px solid var(--rule) }
+.guest-heading span { display:grid; place-items:center; flex:none; width:62px; height:62px; border-radius:50%; color:var(--green); background:#ebfdd3; font-size:21px; font-weight:800 }
+.pos .guest-heading h2 { font-size:23px }
+.guest-info label { display:block; font-size:12px; font-weight:650; color:#556451; margin-bottom:12px }
+.guest-info input,.guest-info .guest-table { display:block; text-align:left; width:100%; height:43px; color:var(--dark); background:white; padding:0 13px; border:1px solid var(--rule); border-radius:9px; margin-top:7px; font-size:14px }
+.guest-info .primary { width:100%; margin:36px 0 10px }
+.guest-info .guest-table { font-weight:750 }
+.guest-info .guest-table:hover { border-color:var(--green) }
+.pos .guest-info svg { stroke-width:3.5 }
+.guest-info h3 { margin:32px 0 9px; font-size:14px; font-weight:800 }
+.guest-info .guest-future { margin-top:48px; font-size:12px }
+.guest-activity { display:flex; flex-direction:column; gap:18px; min-width:0 }
+.pos .guest-activity .stats { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.pos .guest-history { display:flex; flex-direction:column; flex:1; padding:12px 11px 9px }
+.guest-history th:first-child { width:22%; border-radius:7px 0 0 7px }
+.guest-history th:last-child { width:25%; border-radius:0 7px 7px 0 }
+.pos .guest-history td { border-bottom:1px solid var(--rule); color:#526052 }
+.pos .guest-history td:first-child { color:var(--dark); font-weight:750 }
+.pos .guest-history .pill { min-width:118px; text-align:left }
+.guest-history .pill::before { display:inline-block; content:""; width:8px; height:8px; background:currentColor; border-radius:50%; margin-right:8px }
+.guest-history footer { display:flex; justify-content:space-between; margin-top:auto; color:var(--muted); font-size:12px; padding:24px 6px 0 }
+.guest-history footer button { color:var(--green); padding-inline:8px }
+.guest-history button:disabled { opacity:.45 }
+.customer-profile a:hover { color:var(--green) }
+@media(max-width:960px) {
+  .profile-columns { grid-template-columns:1fr; min-height:0 }
+  .guest-info .guest-future,.guest-info h3,.guest-info .primary { margin-top:18px }
+}
+@media(max-width:600px) {
+  .pos .customer-profile .dash-title { flex-wrap:wrap }
+  .profile-columns { grid-template-columns:minmax(0,1fr) }
+  .pos .guest-activity .stats { gap:6px }
+  .pos .guest-activity .stats strong { font-size:17px; overflow-wrap:anywhere }
+  .pos .guest-activity .stats article { padding:8px; min-width:0 }
+  .guest-activity .stats .metric-icon { display:none }
+  .pos .guest-activity .stats p { padding:0; font-size:11px }
+  .guest-history .register-title button { white-space:nowrap; padding:4px }
+}
